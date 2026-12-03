@@ -61,6 +61,27 @@
 @media(max-width:760px){.day-body{display:block;padding:17px 14px}.timeline-item{grid-template-columns:56px 8px minmax(0,1fr) 26px;gap:7px;padding:12px 0!important}.timeline-title{font-size:16px}.timeline-desc{font-size:12px}.timeline-time{font-size:12px}.timeline-map{width:26px}.day-aside{margin-top:20px}.restaurant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.branch-option{padding:9px}.rental-compact>div{padding:10px}.rental-compact strong{font-size:15px}}
 @media(max-width:420px){.restaurant-grid{grid-template-columns:1fr}.rental-compact{gap:8px}.rental-compact p{gap:5px}.branch-option span{font-size:13px}}
 </style>
+<style id="mobile-nav-grid">
+/* Mobile: all seven navigation entries fit without horizontal scrolling. */
+@media screen and (max-width:760px){
+ .topbar .nav-inner{width:calc(100% - 24px);height:132px;display:block;position:relative;padding:8px 0 7px;gap:0}
+ .topbar .brand{gap:7px;width:max-content;height:32px}
+ .topbar .brand-mark{width:29px;height:32px}
+ .topbar .brand-title{font-size:16px}.topbar .brand-sub{font-size:7px;letter-spacing:1.5px}
+ .topbar .nav-stamp{display:none}
+ .topbar .nav-links{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:6px;max-width:100%;overflow:visible;align-items:stretch;justify-content:stretch}
+ .topbar .nav-links .nav-link{grid-column:span 3;display:flex;justify-content:center;align-items:center;min-width:0;min-height:38px;height:38px;padding:3px 2px;gap:4px;font-size:12px;line-height:1.2;white-space:nowrap;border-radius:10px}
+ .topbar .nav-links .nav-link:nth-child(n+5){grid-column:span 4}
+ .topbar .nav-links .nav-link .icon{width:13px;height:13px;flex:none}
+ .topbar .nav-links .fx-nav span{font-size:15px;line-height:1}
+ main{padding-top:135px}html{scroll-padding-top:150px}
+ .fm-section{scroll-margin-top:24px}
+}
+@media screen and (max-width:365px){
+ .topbar .nav-links .nav-link{font-size:11px;gap:3px}
+ .topbar .nav-links .nav-link .icon{display:none}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#itinerary">跳至每日行程</a>
