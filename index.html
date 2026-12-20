@@ -407,8 +407,8 @@ const daylinks=[
 const rest=[
  [{name:'不動寺 PA',direction:'北陸道 E8・下り（富山／新潟方面）',time:'約 14:35–14:45',desc:'廁所、販賣機、快速休息。若未上高速，請依導航調整。',q:'不動寺パーキングエリア 下り',source:'https://sapa.c-nexco.co.jp/sapa?sapainfoid=95'}],
  [{name:'城端 SA',direction:'東海北陸道 E41・上り（名古屋方面）',time:'約 09:00–09:15',desc:'富山→牧歌之里，廁所、補給；視路況停留。',q:'城端サービスエリア 上り',source:'https://sapa.c-nexco.co.jp/sapa?sapainfoid=152'},
- {name:'関 SA',direction:'東海北陸道 E41・上り（名古屋方面）',time:'約 15:00–15:10（選停）',desc:'牧歌之里→犬山，廁所、餐飲；若行程延誤可略過。',q:'関サービスエリア 上り',source:'https://sapa.c-nexco.co.jp/sapa?sapainfoid=154'}],
- [{name:'ひるがの高原 SA',direction:'東海北陸道 E41・下り（高山／金澤方面）',time:'約 10:15–10:30',desc:'廁所、便利商店。停留後若晚抵達，可順延高山陣屋。',q:'ひるがの高原サービスエリア 下り',source:'https://sapa.c-nexco.co.jp/sapa?sapainfoid=161'}],
+ {name:'関 SA',direction:'東海北陸道 E41・上り（名古屋方面）',time:'16:00 後途中（選停）',desc:'牧歌之里→犬山，廁所、餐飲；18:30 晚餐已預訂，若時間不足可略過。',q:'関サービスエリア 上り',source:'https://sapa.c-nexco.co.jp/sapa?sapainfoid=154'}],
+ [{name:'ひるがの高原 SA',direction:'東海北陸道 E41・下り（高山／金澤方面）',time:'10:00–12:30 車程途中（選停）',desc:'犬山→高山，廁所、便利商店；依當日導航與路況安排停留。',q:'ひるがの高原サービスエリア 下り',source:'https://sapa.c-nexco.co.jp/sapa?sapainfoid=161'}],
  [{name:'アルプス街道平湯',direction:'一般道路・無上下行',time:'13:00–14:00',desc:'平湯巴士總站；廁所、餐飲、伴手禮。素食需再確認。',q:'アルプス街道平湯',source:'https://www.nouhibus.co.jp/alps/floormap/'}],
  [{name:'村營せせらぎ公園駐車場',direction:'白川鄉・下交流道後',time:'約 09:00',desc:'合掌村觀光停車場設廁所及觀光案內；抵達後先上洗手間。',q:'村営せせらぎ公園駐車場',source:'https://kankou.shirakawa-go.org/1157.htm'},
  {name:'城端 SA',direction:'東海北陸道 E41・下り（金澤／新潟方面）',time:'約 12:30–12:40（選停）',desc:'白川鄉→砺波，廁所、便利商店。',q:'城端サービスエリア 下り',source:'https://sapa.c-nexco.co.jp/sapa?sapainfoid=153'},
@@ -592,18 +592,19 @@ render();
   {
     "date": "2027-03-01",
     "city": "牧歌之里・犬山",
-    "title": "玩雪去，再住進犬山",
-    "summary": "牧歌之里玩雪・犬山城外圍",
+    "title": "玩雪、泡湯，再住進犬山",
+    "summary": "牧歌之里玩雪・溫泉牧華・犬山英迪格",
     "night": "犬山英迪格酒店",
     "nightNote": "3/1 入住 → 3/2 退房・1 晚",
     "meals": [
       "早餐｜Lawson 便利超商",
       "午餐｜牧歌之里／素食需自備",
-      "晚餐｜犬山英迪格酒店／素食客製或另尋"
+      "晚餐｜犬山英迪格酒店（素食已預訂）／其他人自選"
     ],
     "notes": [
-      "犬山入住後再前往犬山城外圍。",
-      "冬季自駕時間為估計，若延誤以飯店與晚餐為優先。"
+      "溫泉牧華 14:00 開始營業，園區冬季 15:30 關園；泡湯組與不泡湯組約好集合時間。",
+      "15:30 完成盥洗後集合，16:00 最晚出發。若當日積雪或預估車程超過 2 小時，提前至 15:30 出發。",
+      "預計 17:30 抵達，車程保守抓至 18:00；18:30 晚餐已預約，若延誤先聯絡飯店。"
     ],
     "events": [
       {
@@ -632,25 +633,41 @@ render();
       },
       {
         "time": "14:00–15:30",
-        "title": "前往犬山停車／飯店 Check-in",
+        "title": "牧歌之里泡湯（溫泉牧華）",
+        "mode": "步行",
+        "desc": "含洗浴、換衣服及吹頭髮；溫泉 14:00 開始營業。",
+        "must": true,
+        "query": "温泉 牧華 牧歌の里"
+      },
+      {
+        "time": "15:30–16:00",
+        "title": "休息、喝飲料、集合",
+        "mode": "步行",
+        "desc": "16:00 最晚出發；雪況不佳可提早。",
+        "must": false,
+        "query": "温泉 牧華 牧歌の里"
+      },
+      {
+        "time": "16:00–17:30",
+        "title": "前往犬山英迪格酒店",
         "mode": "自駕",
-        "desc": "冬季車程視路況；休息站彈性停留。",
+        "desc": "17:30 為預計抵達時間，冬季保守預留至 18:00；路況良好再按原定時間出發。",
         "must": false,
         "query": "ホテルインディゴ犬山有楽苑"
       },
       {
-        "time": "16:00–17:00",
-        "title": "犬山城外圍",
+        "time": "17:30–18:30",
+        "title": "飯店 Check-in／休息",
         "mode": "步行",
-        "desc": "本版只安排城外圍，不強制入城。",
+        "desc": "依實際抵達時間調整，以 18:30 晚餐為優先。",
         "must": false,
-        "query": "犬山城"
+        "query": "ホテルインディゴ犬山有楽苑"
       },
       {
         "time": "18:30 起",
         "title": "晚餐",
         "mode": "步行",
-        "desc": "飯店預約；素食組依已確認客製餐點。",
+        "desc": "18:30 已預約飯店晚餐；素食組餐點已訂，其他人依需求安排。",
         "must": false,
         "query": "ホテルインディゴ犬山有楽苑"
       }
@@ -662,7 +679,7 @@ render();
     "date": "2027-03-02",
     "city": "犬山・高山",
     "title": "走進高山的古街日常",
-    "summary": "犬山 → 高山陣屋 → 豆腐午餐 → 高山老街 → 結之湯",
+    "summary": "三光稻荷神社 → 高山 → 豆腐午餐 → 高山老街 → 結之湯",
     "night": "東急 STAY 結之湯",
     "nightNote": "3/2 入住 → 3/4 退房・連住 2 晚",
     "meals": [
@@ -676,23 +693,23 @@ render();
     ],
     "events": [
       {
-        "time": "09:00–11:00",
+        "time": "09:00–10:00",
+        "title": "三光稻荷神社",
+        "mode": "步行",
+        "desc": "參拜、拍照後前往高山。",
+        "must": true,
+        "query": "三光稲荷神社 犬山"
+      },
+      {
+        "time": "10:00–12:30",
         "title": "犬山出發，前往高山",
         "mode": "自駕",
-        "desc": "預留休息站、雪地路況的彈性；必要時順延陣屋。",
+        "desc": "途中可選停蛭野高原 SA（下り）；包含休息與冬季車程預留。",
         "must": false,
-        "query": "高山陣屋"
+        "query": "飛騨高山"
       },
       {
-        "time": "11:00–12:00",
-        "title": "高山陣屋",
-        "mode": "步行",
-        "desc": "",
-        "must": false,
-        "query": "高山陣屋"
-      },
-      {
-        "time": "12:00–13:00",
+        "time": "12:30–13:30",
         "title": "午餐",
         "mode": "步行",
         "desc": "",
@@ -798,7 +815,7 @@ render();
     "meals": [
       "早餐｜飯店",
       "午餐｜めん房本陣 砺波店（素食餐先確認）",
-      "晚餐｜順路超商／附近自理"
+      "晚餐｜薩莉亞 Saizeriya／Slow Luck／鳥貴族／自理"
     ],
     "notes": [
       "今天先逛香林坊及片町，金澤車站留到 3/5。",
@@ -862,12 +879,12 @@ render();
         "query": "香林坊 金沢"
       },
       {
-        "time": "19:00–21:00",
+        "time": "19:00 起",
         "title": "晚餐（依狀況自行）",
         "mode": "步行",
-        "desc": "",
+        "desc": "薩莉亞／Slow Luck／鳥貴族；亦可依各組需求自行安排。",
         "must": false,
-        "query": "晚餐（依狀況自行）"
+        "query": "香林坊 レストラン"
       }
     ],
     "art": "art-hut",
@@ -883,7 +900,7 @@ render();
     "meals": [
       "早餐｜超商",
       "午餐｜敘敘苑／Love for All",
-      "晚餐｜薩莉亞／Slow Luck／鳥貴族／自理"
+      "晚餐｜金澤車站周邊自行安排"
     ],
     "notes": [
       "市區交通視體力選步行、巴士或計程車；東茶屋街後若開車先確認停車位置及集合點。",
@@ -926,9 +943,9 @@ render();
         "time": "20:00 起",
         "title": "晚餐（依狀況自行）",
         "mode": "步行",
-        "desc": "",
+        "desc": "金澤車站周邊依各組需求自行用餐。",
         "must": false,
-        "query": "晚餐（依狀況自行）"
+        "query": "金沢駅 レストラン"
       }
     ],
     "art": "art-hotel",
@@ -944,7 +961,7 @@ render();
     "meals": [
       "早餐｜超商",
       "午餐｜そば処 花凛 イオンモール白山店（素食餐及高湯事先確認）",
-      "晚餐｜依狀況自行安排"
+      "晚餐｜依狀況自行安排／Sushi & Shabu-Shabu Yuzu-An"
     ],
     "notes": [
       "補逛備案：16:30 前後若已逛完 AEON，可回香林坊或金澤車站。大和通常 19:00、FORUS 物販通常 20:00 結束，需留移動及停車時間。",
@@ -977,7 +994,7 @@ render();
         "query": "イオンモール白山"
       },
       {
-        "time": "13:00–14:00",
+        "time": "13:30–14:30",
         "title": "午餐：そば処 花凛",
         "mode": "步行",
         "desc": "於 AEON 白山用餐；素食餐、五辛及高湯須事先確認。",
@@ -985,7 +1002,7 @@ render();
         "query": "そば処 花凛 イオンモール白山店"
       },
       {
-        "time": "14:00–19:00",
+        "time": "14:30–19:00",
         "title": "AEON MALL 白山採購",
         "mode": "步行",
         "desc": "若 16:30 左右已逛完，想補逛的人可回金澤車站或香林坊，視營業時間決定。",
@@ -996,7 +1013,7 @@ render();
         "time": "19:00 起",
         "title": "晚餐（依狀況自行）",
         "mode": "步行",
-        "desc": "依各組及補逛行程自行安排。",
+        "desc": "依各組及補逛行程自行安排；備選 Sushi & Shabu-Shabu Yuzu-An。",
         "must": false,
         "query": "イオンモール白山 レストラン"
       }
@@ -1015,7 +1032,7 @@ render();
       "早餐｜超商"
     ],
     "notes": [
-      "09:00 準時出發；還車預約仍為 10:30，若順利提前辦理。",
+      "09:00 準時出發；10:00–10:45 預留加油、卸載行李及驗車；還車預約仍為 10:30，請先辦理還車。",
       "護照及登機證前一晚先放隨身包。"
     ],
     "events": [
@@ -1028,10 +1045,10 @@ render();
         "query": "日産レンタカー小松空港店"
       },
       {
-        "time": "10:00–10:15",
-        "title": "加油及還車",
+        "time": "10:00–10:45",
+        "title": "加油、卸載行李及還車驗車",
         "mode": "自駕",
-        "desc": "先到 Apollo Station Airport Komatsu 加油，保留加油單，接著辦理還車。租車預約還車時間仍為 10:30。",
+        "desc": "先到 Apollo Station Airport Komatsu 加油，保留加油單，接著卸載行李、辦理還車驗車。租車預約仍為 10:30，請準時到達租車店。",
         "must": false,
         "query": "apollostation 空港小松 SS"
       },
@@ -1089,6 +1106,21 @@ render();
     });
   }
 
+  // March itinerary revision 3: reconcile known prior rows without resetting unrelated edits.
+  if((raw.itineraryRevision||0)<3 && Array.isArray(raw.days)){
+    const priorRows={"1":{"title":"玩雪去，再住進犬山","summary":"牧歌之里玩雪・犬山城外圍","rows":[{"title":"前往犬山停車／飯店 Check-in","time":"14:00–15:30","indices":[3,4,5,6]},{"title":"犬山城外圍","time":"16:00–17:00","indices":[]},{"title":"晚餐","time":"18:30 起","indices":[7]}]},"2":{"title":"走進高山的古街日常","summary":"犬山 → 高山陣屋 → 豆腐午餐 → 高山老街 → 結之湯","rows":[{"title":"犬山出發，前往高山","time":"09:00–11:00","indices":[0,1]},{"title":"高山陣屋","time":"11:00–12:00","indices":[]},{"title":"午餐","time":"12:00–13:00","indices":[2]}]},"4":{"title":"合掌村與香林坊的夜晚","summary":"白川鄉・砺波午餐・入住金澤・香林坊","rows":[{"title":"晚餐（依狀況自行）","time":"19:00–21:00","indices":[7]}]},"5":{"title":"茶屋街與金澤車站購物日","summary":"東茶屋街・尾山神社・敘敘苑／素食・車站購物","rows":[{"title":"晚餐（依狀況自行）","time":"20:00 起","indices":[4]}]},"6":{"title":"兼六園與白山大採購","summary":"石浦神社・兼六園・AEON 白山・彈性補逛","rows":[{"title":"午餐：そば処 花凛","time":"13:00–14:00","indices":[3]},{"title":"AEON MALL 白山採購","time":"14:00–19:00","indices":[4]},{"title":"晚餐（依狀況自行）","time":"19:00 起","indices":[5]}]},"7":{"title":"帶著回憶，回到溫暖的家","summary":"金澤 → 加油 → 日產小松機場店還車 → 小松機場 → 高雄","rows":[{"title":"加油及還車","time":"10:00–10:15","indices":[1]}]}};
+    Object.entries(priorRows).forEach(([key,prior])=>{
+      const i=Number(key), saved=raw.days[i], fresh=DEFAULT_DAYS[i];
+      if(!saved||!Array.isArray(saved.events))return;
+      if(saved.title===prior.title)saved.title=fresh.title;
+      if(saved.summary===prior.summary)saved.summary=fresh.summary;
+      saved.events=saved.events.flatMap(e=>{
+        const match=prior.rows.find(r=>r.title===e.title&&r.time===e.time);
+        return match?match.indices.map(n=>({...fresh.events[n]})):[e];
+      });
+    });
+  }
+
   const validEvent=(e,i)=>({time:str(e?.time,'待補',24),title:str(e?.title,'待補行程',100),mode:str(e?.mode,'步行',24),desc:str(e?.desc,'',500),must:e?.must===true,query:str(e?.query,e?.title||'',180)});
   const days=DEFAULT_DAYS.map((d,i)=>{
     const saved=Array.isArray(raw.days)?raw.days[i]:null;
@@ -1102,7 +1134,7 @@ render();
   const media=window.matchMedia('(prefers-reduced-motion: reduce)');
   let reduceMotion=typeof raw.reduceMotion==='boolean'?raw.reduceMotion:media.matches;
   let motionExplicit=typeof raw.reduceMotion==='boolean';
-  const snapshot=()=>({days,checks,selected,itineraryRevision:2,...(motionExplicit?{reduceMotion}:{})});
+  const snapshot=()=>({days,checks,selected,itineraryRevision:3,...(motionExplicit?{reduceMotion}:{})});
   function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(snapshot()));storageWorks=true;}catch{storageWorks=false;}updateStorageNote();}
   function updateStorageNote(){const el=$('#storage-note');if(el)el.textContent=storageWorks?'':'目前的瀏覽器無法自動儲存；關閉此頁後，修改可能不會保留。';}
   function toast(message){const t=$('#toast');t.textContent=message;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true;},3200);}
